@@ -1,0 +1,60 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  name      String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  projects  Project[]
+}
+
+model Project {
+  id             String     @id @default(uuid())
+  title          String
+  industry       String
+  idea           String
+  budget         String
+  timeline       String
+  language       String
+  businessModel  String
+  country        String
+  pmOutput       String     // Stringified JSON
+  uxOutput       String     // Stringified JSON
+  businessOutput String     // Stringified JSON
+  marketOutput   String     // Stringified JSON
+  engOutput      String     // Stringified JSON
+  mktOutput      String     // Stringified JSON
+  vcOutput       String     // Stringified JSON
+  comments       Comment[]
+  activities     Activity[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  userId         String
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  text      String
+  author    String
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Activity {
+  id        String   @id @default(uuid())
+  action    String
+  actor     String
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
